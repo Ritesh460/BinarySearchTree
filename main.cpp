@@ -65,3 +65,62 @@ Node* findMin(Node* root) {
 
   return current;
 }
+
+//deletion function
+Node* deleteNode(Node* root, int value) {
+  if (root == nullptr) {
+    return nullptr;
+  }
+
+  if (value < root->data) {
+    root->left = deleteNode(root->left, value);
+  }
+  else if (value > root->data) {
+    root->right = deleteNode(root->right, value);
+  }
+  else { //this is where node is found
+    //no children
+    if (root->left == nullptr && root->right == nullptr) {
+      delete root;
+      return nullptr;
+    }
+    //one child which is RIGHT
+    else if (root->left == nullptr && root->right != nullptr) {
+      Node* temp = root->right;
+      delete root;
+      return temp;
+    }
+    //one child which is LEFT
+    else if (root->left != nullptr && root->right == nullptr) {
+      Node* temp = root->left;
+      delete root;
+      return temp;
+        }
+    //two children
+    else {
+      Node* successor = findMin(root->right);
+      root->data = successor->data;
+      root->right = deleteNode(root->right, successor->data);
+    }
+  }
+  return root;
+}
+
+//search function
+bool search(Node* root, int value) {
+  if (root == nullptr) {
+    return false;
+  }
+
+  if (root->data == value) {
+    return true;
+  }
+  else {
+    if (value < root->data) {
+      return search(root->left, value);
+    }
+    else {
+      return search(root->right, value);
+    }
+  }
+}
